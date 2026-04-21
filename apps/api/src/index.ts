@@ -1,13 +1,20 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { logger } from "hono/logger";
 import { serveStatic } from "hono/bun";
+import { pinoLogger } from "hono-pino";
 import { usersRoute } from "./routes/users";
+import { httpLogger, logger } from "./observability";
 
 const app = new Hono();
 
 // Middleware
-app.use("*", logger());
+app.use(
+  "*",
+  pinoLogger({
+    pino: httpLogger,
+    http: { referRequestIdKey: "reqId" },
+  })
+);
 app.use("/api/*", cors());
 
 // API routes
@@ -25,7 +32,7 @@ export type AppType = typeof apiRoutes;
 
 const port = Number(process.env.PORT) || 3000;
 
-console.log(`🚀 Server running at http://localhost:${port}`);
+logger.info(`🚀 Server running at http://localhost:${port}`);
 
 export default {
   port,
