@@ -1,0 +1,21 @@
+{
+  "name": "api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/api/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "command": "bun run --watch apps/api/src/index.ts",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "build": {
+      "command": "bun build apps/api/src/index.ts --outdir dist/apps/api --target bun --minify",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      },
+      "dependsOn": ["^build"]
+    }
+  }
+}

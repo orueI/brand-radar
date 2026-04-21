@@ -1,0 +1,12 @@
+{
+  "targetDefaults": {
+    "build": {
+      "dependsOn": ["^build"],
+      "cache": true
+    },
+    "serve": {
+      "cache": false
+    }
+  },
+  "defaultBase": "main"
+}

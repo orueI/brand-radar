@@ -1,0 +1,34 @@
+{
+  "name": "hono-svelte-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nx run-many --target=serve --projects=api,frontend --parallel",
+    "dev:api": "nx serve api",
+    "dev:frontend": "nx serve frontend",
+    "build": "nx run-many --target=build --projects=frontend,api",
+    "build:api": "nx build api",
+    "build:frontend": "nx build frontend",
+    "start": "bun run dist/apps/api/index.js",
+    "db:generate": "nx run db:generate",
+    "db:migrate": "nx run db:migrate"
+  },
+  "devDependencies": {
+    "@nx/js": "^22.6.5",
+    "@nx/vite": "^22.6.5",
+    "@nx/web": "^22.6.5",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@types/bun": "^1.3.12",
+    "drizzle-kit": "^0.31.10",
+    "nx": "^22.6.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.9"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.7.6",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.12.14",
+    "svelte": "^5.55.4",
+    "zod": "^4.3.6"
+  }
+}

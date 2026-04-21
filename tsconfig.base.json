@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "paths": {
+      "@repo/db": ["packages/db/src/index.ts"],
+      "@repo/db/*": ["packages/db/src/*"],
+      "@repo/api": ["apps/api/src/index.ts"],
+      "@repo/api/*": ["apps/api/src/*"]
+    },
+    "baseUrl": ".",
+    "types": ["bun"]
+  },
+  "exclude": ["node_modules", "dist"]
+}

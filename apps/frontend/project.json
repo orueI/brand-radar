@@ -1,0 +1,20 @@
+{
+  "name": "frontend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/frontend/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "command": "vite --config apps/frontend/vite.config.ts apps/frontend",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "build": {
+      "command": "vite build --config apps/frontend/vite.config.ts apps/frontend",
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

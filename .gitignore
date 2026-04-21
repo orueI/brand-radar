@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+.nx/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.vite/

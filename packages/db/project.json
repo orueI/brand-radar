@@ -1,0 +1,14 @@
+{
+  "name": "db",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/db/src",
+  "projectType": "library",
+  "targets": {
+    "generate": {
+      "command": "bunx drizzle-kit generate"
+    },
+    "migrate": {
+      "command": "bun run packages/db/src/migrate.ts"
+    }
+  }
+}
