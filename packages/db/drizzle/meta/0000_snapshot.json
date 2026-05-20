@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "41aa78a7-1da7-4176-b684-377f6fb2967f",
+  "id": "5581a634-18e4-4629-b3a9-75d0f6b1d3ac",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "companies": {
@@ -176,6 +176,87 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
+    "search_log_classifications": {
+      "name": "search_log_classifications",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "search_log_id": {
+          "name": "search_log_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "classified_at": {
+          "name": "classified_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "search_log_classifications_search_log_id_company_id_unique": {
+          "name": "search_log_classifications_search_log_id_company_id_unique",
+          "columns": [
+            "search_log_id",
+            "company_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "search_log_classifications_search_log_id_search_logs_id_fk": {
+          "name": "search_log_classifications_search_log_id_search_logs_id_fk",
+          "tableFrom": "search_log_classifications",
+          "tableTo": "search_logs",
+          "columnsFrom": [
+            "search_log_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "search_log_classifications_company_id_companies_id_fk": {
+          "name": "search_log_classifications_company_id_companies_id_fk",
+          "tableFrom": "search_log_classifications",
+          "tableTo": "companies",
+          "columnsFrom": [
+            "company_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
     "search_logs": {
       "name": "search_logs",
       "columns": {
@@ -193,11 +274,25 @@
           "notNull": true,
           "autoincrement": false
         },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "site_url": {
           "name": "site_url",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "redirect_url": {
+          "name": "redirect_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "created_at": {

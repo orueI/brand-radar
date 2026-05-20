@@ -31,6 +31,7 @@
   let query = $state(initialQuery);
   let locationId = $state<number | null>(initialLocationId);
   let companyId = $state<number | null>(initialCompanyId);
+  let companyValue = $state<string | undefined>(initialCompanyId !== null ? String(initialCompanyId) : undefined);
   let errors = $state<Record<string, string>>({});
 
   interface CompanyOption {
@@ -39,9 +40,6 @@
   }
 
   let companies = $state<CompanyOption[]>([]);
-
-  // bits-ui Select uses string values
-  let companyValue = $derived(companyId !== null ? String(companyId) : undefined);
 
   async function loadCompanies() {
     try {
@@ -95,15 +93,16 @@
     <div class="flex flex-col gap-2">
       <Label>{t('keywords.company')}</Label>
       <Select.Root
-        value={companyValue}
-        onValueChange={(v) => (companyId = v ? Number(v) : null)}
+        type="single"
+        bind:value={companyValue}
+        onValueChange={(v) => { companyId = v ? Number(v) : null; }}
       >
         <Select.Trigger>
           <Select.Value placeholder={t('keywords.selectCompany')} />
         </Select.Trigger>
         <Select.Content>
           {#each companies as company}
-            <Select.Item value={String(company.id)}>{company.name}</Select.Item>
+            <Select.Item value={String(company.id)} label={company.name}>{company.name}</Select.Item>
           {/each}
         </Select.Content>
       </Select.Root>

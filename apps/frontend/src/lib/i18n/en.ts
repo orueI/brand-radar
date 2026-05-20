@@ -2,6 +2,7 @@ export const en = {
   // Navigation
   'nav.companies': 'Companies',
   'nav.keywords': 'Keywords',
+  'nav.monitoring': 'Monitoring',
 
   // Common
   'common.create': 'Create',
@@ -48,6 +49,22 @@ export const en = {
   'locations.latitude': 'Latitude',
   'locations.longitude': 'Longitude',
   'locations.clickMap': 'Click on the map to select coordinates',
+
+  // Monitoring
+  'monitoring.title': 'Monitoring & Analytics',
+  'monitoring.description': 'Analyze SERP results and classify pages for your brands.',
+  'monitoring.company': 'Company',
+  'monitoring.selectCompany': 'Select company…',
+  'monitoring.dateFrom': 'From',
+  'monitoring.dateTo': 'To',
+  'monitoring.analyze': 'Analyze',
+  'monitoring.runScan': 'Run Scan',
+  'monitoring.scanning': 'Scanning…',
+  'monitoring.domain': 'Domain',
+  'monitoring.url': 'URL',
+  'monitoring.redirectUrl': 'Redirect',
+  'monitoring.category': 'Category',
+  'monitoring.date': 'Date',
 } as const;
 
 export type LocaleKeys = keyof typeof en;

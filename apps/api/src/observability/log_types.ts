@@ -6,6 +6,9 @@ export enum LogPipeline {
   Keywords = 'keywords',
   Locations = 'locations',
   Database = 'database',
+  SerpScan = 'serp-scan',
+  Classifier = 'classifier',
+  Scheduler = 'scheduler',
 }
 
 export enum LogAction {

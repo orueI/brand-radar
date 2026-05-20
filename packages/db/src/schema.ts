@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, unique } from "drizzle-orm/sqlite-core";
 
 // ─── Monitored Companies ──────────────────────────────────────────────────────
 
@@ -58,7 +58,9 @@ export const searchLogs = sqliteTable("search_logs", {
   keywordId: integer("keyword_id")
     .notNull()
     .references(() => keywords.id),
+  position: integer("position"),
   siteUrl: text("site_url").notNull(),
+  redirectUrl: text("redirect_url"),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .$defaultFn(() => new Date()),
@@ -66,3 +68,32 @@ export const searchLogs = sqliteTable("search_logs", {
 
 export type SearchLog = typeof searchLogs.$inferSelect;
 export type NewSearchLog = typeof searchLogs.$inferInsert;
+
+// ─── Search Log Classifications ───────────────────────────────────────────────
+
+export const searchLogClassifications = sqliteTable(
+  "search_log_classifications",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    searchLogId: integer("search_log_id")
+      .notNull()
+      .references(() => searchLogs.id),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id),
+    category: text("category").$type<
+      "official" | "affiliate" | "competitor" | "competitor_affiliate"
+    >(),
+    classifiedAt: integer("classified_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => ({
+    uniqLogCompany: unique().on(table.searchLogId, table.companyId),
+  })
+);
+
+export type SearchLogClassification =
+  typeof searchLogClassifications.$inferSelect;
+export type NewSearchLogClassification =
+  typeof searchLogClassifications.$inferInsert;
