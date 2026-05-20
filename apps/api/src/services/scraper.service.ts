@@ -15,11 +15,28 @@
 import { chromium } from "playwright";
 import { classifierLogger } from "./logger";
 
+export interface CtaButton {
+  /** Button/link text */
+  text: string;
+  /** Destination URL */
+  href: string;
+}
+
 export interface PageData {
   /** Final URL after all browser-side redirects */
   finalUrl: string;
   /** All absolute outbound http(s) links found on the page */
   links: string[];
+  /** Page <title> content */
+  title: string;
+  /** First <h1> text content */
+  h1: string;
+  /** Meta description */
+  metaDescription: string;
+  /** First 2000 chars of visible body text */
+  bodyText: string;
+  /** CTA buttons with their destination URLs */
+  ctaButtons: CtaButton[];
 }
 
 const CONCURRENCY = 3;
@@ -103,13 +120,82 @@ async function scrapeOne(
 
       const finalUrl = page.url();
 
-      const links: string[] = await page.evaluate((): string[] =>
-        Array.from(document.querySelectorAll("a[href]"))
+      const pageContent = await page.evaluate((): {
+        links: string[];
+        title: string;
+        h1: string;
+        metaDescription: string;
+        bodyText: string;
+        ctaButtons: { text: string; href: string }[];
+      } => {
+        // All outbound links
+        const links = Array.from(document.querySelectorAll("a[href]"))
           .map((a) => (a as HTMLAnchorElement).href)
-          .filter((href) => href.startsWith("http"))
-      );
+          .filter((href) => href.startsWith("http"));
 
-      resultsMap.set(url, { finalUrl, links });
+        // Title
+        const title = document.title || "";
+
+        // First H1
+        const h1El = document.querySelector("h1");
+        const h1 = h1El?.textContent?.trim() || "";
+
+        // Meta description
+        const metaEl = document.querySelector('meta[name="description"]');
+        const metaDescription = metaEl?.getAttribute("content") || "";
+
+        // Body text (first 2000 chars, visible text only)
+        const bodyText = (document.body?.innerText || "").slice(0, 2000);
+
+        // CTA buttons — links/buttons with casino/affiliate-style text
+        const ctaSelectors = [
+          'a[class*="btn"]',
+          'a[class*="cta"]',
+          'a[class*="button"]',
+          'a[class*="play"]',
+          'a[class*="visit"]',
+          'a[class*="bonus"]',
+          '[class*="btn"] a',
+          '[class*="cta"] a',
+          '[class*="button"] a',
+        ];
+        const ctaElements = new Set<Element>();
+        for (const sel of ctaSelectors) {
+          document.querySelectorAll(sel).forEach((el) => ctaElements.add(el));
+        }
+        // Also grab links with action-oriented text
+        document.querySelectorAll("a[href]").forEach((a) => {
+          const text = (a.textContent || "").trim().toLowerCase();
+          const actionWords = ["play", "visit", "claim", "join", "sign up", "register", "get bonus", "speel", "bezoek"];
+          if (actionWords.some((w) => text.includes(w))) {
+            ctaElements.add(a);
+          }
+        });
+
+        const ctaButtons: { text: string; href: string }[] = [];
+        ctaElements.forEach((el) => {
+          const anchor = el.tagName === "A" ? el : el.querySelector("a");
+          if (anchor) {
+            const href = (anchor as HTMLAnchorElement).href;
+            const text = (anchor.textContent || "").trim();
+            if (href?.startsWith("http") && text) {
+              ctaButtons.push({ text, href });
+            }
+          }
+        });
+
+        return { links, title, h1, metaDescription, bodyText, ctaButtons };
+      });
+
+      resultsMap.set(url, {
+        finalUrl,
+        links: pageContent.links,
+        title: pageContent.title,
+        h1: pageContent.h1,
+        metaDescription: pageContent.metaDescription,
+        bodyText: pageContent.bodyText,
+        ctaButtons: pageContent.ctaButtons,
+      });
 
       classifierLogger.debug(
         { url, finalUrl, linkCount: links.length },
