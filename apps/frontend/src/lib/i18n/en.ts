@@ -65,6 +65,11 @@ export const en = {
   'monitoring.redirectUrl': 'Redirect',
   'monitoring.category': 'Category',
   'monitoring.date': 'Date',
+  'monitoring.keyword': 'Keyword',
+  'monitoring.allKeywords': 'All keywords',
+  'monitoring.selectKeyword': 'Select keyword…',
+  'monitoring.sessionDate': 'Scan session from',
+  'monitoring.refreshAnalytics': 'Sync Analytics',
 } as const;
 
 export type LocaleKeys = keyof typeof en;

@@ -97,7 +97,7 @@ export const monitoringRoute = new Hono()
       .from(searchLogs)
       .where(eq(searchLogs.keywordId, keywordId))
       .orderBy(desc(searchLogs.createdAt), searchLogs.position)
-      .limit(10);
+      .limit(100);
 
     if (logs.length === 0) {
       return c.json({ results: [] });
