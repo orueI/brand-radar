@@ -23,8 +23,16 @@ export const httpLogger = getSubLogger({
   pipeline: LogPipeline.Http,
 })
 
-export const usersLogger = getSubLogger({
-  pipeline: LogPipeline.Users,
+export const companiesLogger = getSubLogger({
+  pipeline: LogPipeline.Companies,
+})
+
+export const keywordsLogger = getSubLogger({
+  pipeline: LogPipeline.Keywords,
+})
+
+export const locationsLogger = getSubLogger({
+  pipeline: LogPipeline.Locations,
 })
 
 export const dbLogger = getSubLogger({

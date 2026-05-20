@@ -11,13 +11,26 @@ export const companies = sqliteTable("companies", {
 export type Company = typeof companies.$inferSelect;
 export type NewCompany = typeof companies.$inferInsert;
 
+// ─── Locations ────────────────────────────────────────────────────────────────
+
+export const locations = sqliteTable("locations", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  name: text("name").notNull(),
+  latitude: text("latitude").notNull(),
+  longitude: text("longitude").notNull(),
+});
+
+export type Location = typeof locations.$inferSelect;
+export type NewLocation = typeof locations.$inferInsert;
+
 // ─── Keywords ─────────────────────────────────────────────────────────────────
 
 export const keywords = sqliteTable("keywords", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   query: text("query").notNull(),
-  latitude: text("latitude").notNull(),
-  longitude: text("longitude").notNull(),
+  locationId: integer("location_id")
+    .notNull()
+    .references(() => locations.id),
 });
 
 export type Keyword = typeof keywords.$inferSelect;

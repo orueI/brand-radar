@@ -2,7 +2,9 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { serveStatic } from "hono/bun";
 import { pinoLogger } from "hono-pino";
-import { usersRoute } from "./routes/users";
+import { companiesRoute } from "./routes/companies";
+import { keywordsRoute } from "./routes/keywords";
+import { locationsRoute } from "./routes/locations";
 import { httpLogger, logger } from "./observability";
 
 const app = new Hono();
@@ -20,7 +22,9 @@ app.use("/api/*", cors());
 // API routes
 const apiRoutes = app
   .basePath("/api")
-  .route("/users", usersRoute)
+  .route("/companies", companiesRoute)
+  .route("/keywords", keywordsRoute)
+  .route("/locations", locationsRoute)
   .get("/health", (c) => c.json({ status: "ok", timestamp: Date.now() }));
 
 // Serve static frontend in production
